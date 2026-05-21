@@ -97,22 +97,27 @@ npm start      # production
 | GET | `/admin` | Admin |
 
 ## Auth Header
+```http
 Authorization: Bearer <token>
-Roles: `tenant` · `owner` · `admin`
+```
+
+Roles: `tenant`, `owner`, `admin`
 
 ## Project Structure
+```text
+backend/
+├── config/              # Cloudinary
 ├── controllers/
-├── middleware/      # JWT auth, Multer upload
-├── models/          # Mongoose schemas
+├── middleware/          # JWT auth, Multer upload
+├── models/              # Mongoose schemas
 ├── routes/
-├── services/        # Alert logic
-├── utils/           # Cron jobs
-├── config/          # Cloudinary
+├── services/            # Alert logic
+├── utils/               # Cron jobs
 └── server.js
+```
 
 ## Health Check
 `GET /` → `"Backend is running..."`
 
 ## License
-MIT
-EOF
+- MIT
