@@ -45,6 +45,25 @@ app.use("/api/payments", paymentRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/tenancies", tenancyRoutes);
 
+// health check
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", uptime: process.uptime()});
+});
+
+// stats endpoint
+app.get("/api/stats", async (req, res) => {
+  try {
+    const [users, properties, tenancies] = await Promise.all([
+      (await import("./models/User.js")).default.countDocuments(),
+      (await import("./models/Property.js")).default.countDocuments(),
+      (await import("./models/Tenancy.js")).default.countDocuments(),
+    ]);
+    res.json({ users, properties, tenancies});
+  } catch (err) {
+    res.status(500).json({ message: err.message});
+  }
+});
+
 // BASE ROUTE
 app.get("/", (req, res) => {
   res.send("Backend is running...");
